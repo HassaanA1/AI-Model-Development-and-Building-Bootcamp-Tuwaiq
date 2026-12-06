@@ -1,12 +1,16 @@
 # Customer Spending | Regression
 
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.8-F7931E?logo=scikitlearn&logoColor=white) ![Task](https://img.shields.io/badge/Task-Regression-0E6E6E) ![Models](https://img.shields.io/badge/Models-6-14365E)
+
+[← Back to main repository](../../README.md)
+
 Supervised learning bootcamp project comparing 6 algorithms with reproducible feature engineering and tuning.
 
 ## Problem statement
 Predict **October net customer spending (SAR)** before October 2026, using customer history from June–September 2026.
 
 ## Dataset description
-Two related CSV tables supplied for the bootcamp: 420 customer profiles (11 fields) and 4,887 transactions (13 fields). The join key is `customer_id`. After cleaning, 4,821 transactions remain: 3,781 historical and 1,040 October. All 420 profiles are retained, including 50 customers with zero observed October net spending; 203 customers exceed SAR 250. Data sharing rights have not been verified; raw files are excluded.
+Two related CSV tables supplied for the bootcamp: 420 customer profiles (11 fields) and 4,887 transactions (13 fields). The join key is `customer_id`. After cleaning, 4,821 transactions remain: 3,781 historical and 1,040 October. All 420 profiles are retained, including 50 customers with zero observed October net spending; 203 customers exceed SAR 250. The raw CSVs are in [`data/`](data/).
 
 ## Exploratory data analysis
 Training-only feature summaries, correlations and target distribution are exported in `results/`. The maximum absolute pairwise training-feature Pearson correlation was 0.799. The customer sample is small and spending is right-skewed.
@@ -63,7 +67,7 @@ Dummy baseline (holdout): MAE: 305.842; RMSE: 502.796; R2: -0.098.
 ![Model comparison](results/images/model_comparison.png)
 
 ## Best model
-**SVR**. SVR achieved the lowest mean validation MAE (229.33 SAR) among the tested configurations. On the independent customer holdout, SVR had the lowest MAE (257.59 SAR). This discrepancy is reported rather than using the holdout to change the winner. The winner’s RMSE is 415.50 and R² is 0.250. Nonlinear interactions or robustness may explain the validation advantage, but are not established causally.
+**SVR**. SVR achieved the lowest mean validation MAE (229.33 SAR) among the tested configurations. SVR also achieved the lowest MAE on the independent customer holdout (257.59 SAR), while Linear Regression had the best holdout RMSE and R². The winner’s RMSE is 415.50 and R² is 0.250. Nonlinear interactions or robustness may explain the validation advantage, but are not established causally.
 
 Selected features (8): `order_count`, `median_net_order`, `recency_days`, `active_months`, `mean_quantity`, `cancel_rate`, `category_diversity`, `monthly_spend_cv`.
 
@@ -84,12 +88,10 @@ Selected features (8): `order_count`, `median_net_order`, `recency_days`, `activ
 ## Conclusion and limitations
 The linear model has the lowest holdout RMSE and highest R²; SVR remains the MAE-based selection. KNN shows a near-zero training MAE versus much larger validation MAE, consistent with overfitting.
 
-SVR achieved the lowest mean validation MAE (229.33 SAR) among the tested configurations. On the independent customer holdout, SVR had the lowest MAE (257.59 SAR). This discrepancy is reported rather than using the holdout to change the winner. The winner’s RMSE is 415.50 and R² is 0.250. Nonlinear interactions or robustness may explain the validation advantage, but are not established causally.
-
-Results apply only to a customer holdout for October 2026, not a future-month temporal holdout. The files do not establish when order status/refunds were recorded or when profile attributes were captured; future production validation requires as-of snapshots. Excluded October records or unknown dates can understate observed spending. Feature shortlist and target definition are analytical choices; full-data summaries were inspected during initial exploration, so the holdout is independent of automated tuning but not a pristine external validation. Validation scores are estimates, and the winner is conditional on the search space and objective. Both projects use the same two linked tables; confirm with the instructor if two distinct datasets are mandated.
+Results apply only to a customer holdout for October 2026, not a future-month temporal holdout. The files do not establish when order status/refunds were recorded or when profile attributes were captured; future production validation requires as-of snapshots. Excluded October records or unknown dates can understate observed spending. Feature shortlist and target definition are analytical choices; full-data summaries were inspected during initial exploration, so the holdout is independent of automated tuning but not a pristine external validation. Validation scores are estimates, and the winner is conditional on the search space and objective. Both projects use the same two linked tables.
 
 ## How to run
-Python 3.13 was used. Download the bootcamp CSVs privately and rename as documented in `data/README.md`. From repository root:
+Python 3.13 was used. Run from this project folder (the data files are already in `data/`):
 
 ```bash
 python -m venv .venv
@@ -99,14 +101,14 @@ python train.py --task regression --data-dir data --out-dir results --n-iter 32 
 jupyter notebook project.ipynb
 ```
 
-The notebook includes saved aggregate results; set `RETRAIN=True` to rerun the full search. The script also creates a private fitted model and customer-level predictions, excluded from Git.
+The notebook includes saved aggregate results; set `RETRAIN=True` to rerun the full search. The script also creates a fitted model and customer-level predictions, which are excluded from Git by `.gitignore`.
 
 ## Repository structure
 - `project.ipynb`: guided analysis with saved results
 - `features.py`: data cleaning and feature engineering
 - `train.py`: model definitions, tuning, evaluation and plots
 - `results/`: aggregate metrics, all search configurations, plots and feature lists
-- `data/README.md`: private input data instructions
+- `data/`: raw input CSVs and data dictionary
 
 ## References
 - [scikit-learn: Common pitfalls and recommended practices](https://scikit-learn.org/stable/common_pitfalls.html)
