@@ -1,0 +1,38 @@
+{
+  "task": "classification",
+  "winner": "Gaussian Naive Bayes",
+  "selection_metric": "5-fold CV F1",
+  "train_customers": 336,
+  "test_customers": 84,
+  "train_positive": 162,
+  "test_positive": 41,
+  "baseline_holdout": {
+    "Accuracy": 0.5119047619047619,
+    "Precision": 0.0,
+    "Recall": 0.0,
+    "F1": 0.0,
+    "ROC_AUC": 0.5,
+    "TN": 43,
+    "FP": 0,
+    "FN": 41,
+    "TP": 0
+  },
+  "winner_holdout": {
+    "Model": "Gaussian Naive Bayes",
+    "CV_F1": 0.6880321151438265,
+    "CV_SD": 0.036806210308118065,
+    "CV_train_F1": 0.6855124835337311,
+    "Accuracy": 0.6190476190476191,
+    "Precision": 0.5918367346938775,
+    "Recall": 0.7073170731707317,
+    "F1": 0.6444444444444445,
+    "ROC_AUC": 0.7022121384004537,
+    "TN": 23,
+    "FP": 20,
+    "FN": 12,
+    "TP": 29,
+    "Search_seconds": 1.6455181400000356,
+    "Candidates": 48
+  },
+  "max_abs_training_feature_correlation": 0.7994248953519599
+}

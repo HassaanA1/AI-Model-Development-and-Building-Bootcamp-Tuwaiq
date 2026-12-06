@@ -1,0 +1,26 @@
+{
+  "task": "regression",
+  "winner": "SVR",
+  "selection_metric": "5-fold CV MAE",
+  "train_customers": 336,
+  "test_customers": 84,
+  "train_positive": 162,
+  "test_positive": 41,
+  "baseline_holdout": {
+    "MAE": 305.84238095238095,
+    "RMSE": 502.7959243060842,
+    "R2": -0.09823079230125953
+  },
+  "winner_holdout": {
+    "Model": "SVR",
+    "CV_MAE": 229.3266653193501,
+    "CV_SD": 21.98530134804479,
+    "CV_train_MAE": 222.93365124734933,
+    "MAE": 257.5926891751153,
+    "RMSE": 415.50488989423485,
+    "R2": 0.24999804154053185,
+    "Search_seconds": 2.7343411030000198,
+    "Candidates": 32
+  },
+  "max_abs_training_feature_correlation": 0.7994248953519599
+}

@@ -1,0 +1,48 @@
+{
+  "Linear Regression": {
+    "model__regressor__fit_intercept": true,
+    "model__transformer": null,
+    "select__k": 5
+  },
+  "KNN Regressor": {
+    "select__k": 5,
+    "model__transformer": "FunctionTransformer(check_inverse=False, func=<ufunc 'log1p'>,\n                    inverse_func=<ufunc 'expm1'>)",
+    "model__regressor__weights": "distance",
+    "model__regressor__p": 2,
+    "model__regressor__n_neighbors": 9
+  },
+  "Decision Tree Regressor": {
+    "select__k": 5,
+    "model__transformer": "FunctionTransformer(check_inverse=False, func=<ufunc 'log1p'>,\n                    inverse_func=<ufunc 'expm1'>)",
+    "model__regressor__min_samples_split": 5,
+    "model__regressor__min_samples_leaf": 20,
+    "model__regressor__max_depth": 3,
+    "model__regressor__criterion": "absolute_error"
+  },
+  "Random Forest Regressor": {
+    "select__k": 5,
+    "model__transformer": "FunctionTransformer(check_inverse=False, func=<ufunc 'log1p'>,\n                    inverse_func=<ufunc 'expm1'>)",
+    "model__regressor__n_estimators": 100,
+    "model__regressor__min_samples_leaf": 8,
+    "model__regressor__max_features": 1.0,
+    "model__regressor__max_depth": 3
+  },
+  "Gradient Boosting Regressor": {
+    "select__k": 5,
+    "model__transformer": "FunctionTransformer(check_inverse=False, func=<ufunc 'log1p'>,\n                    inverse_func=<ufunc 'expm1'>)",
+    "model__regressor__subsample": 0.9,
+    "model__regressor__n_estimators": 180,
+    "model__regressor__min_samples_leaf": 10,
+    "model__regressor__max_depth": 1,
+    "model__regressor__loss": "huber",
+    "model__regressor__learning_rate": 0.05
+  },
+  "SVR": {
+    "select__k": 8,
+    "model__transformer": null,
+    "model__regressor__kernel": "linear",
+    "model__regressor__gamma": "scale",
+    "model__regressor__epsilon": 50,
+    "model__regressor__C": 100
+  }
+}

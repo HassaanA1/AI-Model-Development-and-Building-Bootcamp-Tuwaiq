@@ -1,0 +1,67 @@
+{
+  "Logistic Regression": [
+    "tenure_days",
+    "order_count",
+    "median_net_order",
+    "recency_days",
+    "active_months",
+    "mean_quantity",
+    "discount_rate",
+    "cancel_rate",
+    "bnpl_share",
+    "category_diversity",
+    "recent_spend_change",
+    "monthly_spend_cv"
+  ],
+  "KNN Classifier": [
+    "order_count",
+    "median_net_order",
+    "recency_days",
+    "active_months",
+    "mean_quantity",
+    "discount_rate",
+    "category_diversity",
+    "monthly_spend_cv"
+  ],
+  "Decision Tree Classifier": [
+    "order_count",
+    "median_net_order",
+    "active_months",
+    "category_diversity",
+    "monthly_spend_cv"
+  ],
+  "Random Forest Classifier": [
+    "order_count",
+    "median_net_order",
+    "active_months",
+    "category_diversity",
+    "monthly_spend_cv"
+  ],
+  "Gradient Boosting Classifier": [
+    "order_count",
+    "median_net_order",
+    "recency_days",
+    "active_months",
+    "mean_quantity",
+    "discount_rate",
+    "category_diversity",
+    "monthly_spend_cv"
+  ],
+  "SVC": [
+    "order_count",
+    "median_net_order",
+    "active_months",
+    "category_diversity",
+    "monthly_spend_cv"
+  ],
+  "Gaussian Naive Bayes": [
+    "order_count",
+    "median_net_order",
+    "recency_days",
+    "active_months",
+    "mean_quantity",
+    "discount_rate",
+    "category_diversity",
+    "monthly_spend_cv"
+  ]
+}

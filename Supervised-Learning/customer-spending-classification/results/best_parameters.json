@@ -1,0 +1,49 @@
+{
+  "Logistic Regression": {
+    "select__k": 12,
+    "model__l1_ratio": 0,
+    "model__class_weight": "balanced",
+    "model__C": 0.01
+  },
+  "KNN Classifier": {
+    "select__k": 8,
+    "model__weights": "uniform",
+    "model__p": 2,
+    "model__n_neighbors": 25
+  },
+  "Decision Tree Classifier": {
+    "select__k": 5,
+    "model__min_samples_split": 10,
+    "model__min_samples_leaf": 20,
+    "model__max_depth": 3,
+    "model__criterion": "entropy",
+    "model__class_weight": "balanced"
+  },
+  "Random Forest Classifier": {
+    "select__k": 5,
+    "model__n_estimators": 200,
+    "model__min_samples_leaf": 8,
+    "model__max_features": 0.5,
+    "model__max_depth": 5,
+    "model__class_weight": "balanced"
+  },
+  "Gradient Boosting Classifier": {
+    "select__k": 8,
+    "model__subsample": 0.7,
+    "model__n_estimators": 180,
+    "model__min_samples_leaf": 5,
+    "model__max_depth": 3,
+    "model__learning_rate": 0.02
+  },
+  "SVC": {
+    "select__k": 5,
+    "model__kernel": "rbf",
+    "model__gamma": 0.1,
+    "model__class_weight": "balanced",
+    "model__C": 0.1
+  },
+  "Gaussian Naive Bayes": {
+    "model__var_smoothing": 0.1,
+    "select__k": 8
+  }
+}

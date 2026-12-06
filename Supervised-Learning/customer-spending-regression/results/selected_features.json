@@ -1,0 +1,47 @@
+{
+  "Linear Regression": [
+    "order_count",
+    "median_net_order",
+    "active_months",
+    "category_diversity",
+    "monthly_spend_cv"
+  ],
+  "KNN Regressor": [
+    "order_count",
+    "median_net_order",
+    "active_months",
+    "category_diversity",
+    "monthly_spend_cv"
+  ],
+  "Decision Tree Regressor": [
+    "order_count",
+    "median_net_order",
+    "active_months",
+    "category_diversity",
+    "monthly_spend_cv"
+  ],
+  "Random Forest Regressor": [
+    "order_count",
+    "median_net_order",
+    "active_months",
+    "category_diversity",
+    "monthly_spend_cv"
+  ],
+  "Gradient Boosting Regressor": [
+    "order_count",
+    "median_net_order",
+    "active_months",
+    "category_diversity",
+    "monthly_spend_cv"
+  ],
+  "SVR": [
+    "order_count",
+    "median_net_order",
+    "recency_days",
+    "active_months",
+    "mean_quantity",
+    "cancel_rate",
+    "category_diversity",
+    "monthly_spend_cv"
+  ]
+}

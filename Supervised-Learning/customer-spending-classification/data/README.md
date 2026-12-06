@@ -1,0 +1,1 @@
+Place the original bootcamp CSV files here locally, renaming them to `customer_profiles.csv` and `customer_transactions.csv`. Raw data is not redistributed because permission to publish it is unknown. Do not force-add data or individual predictions to a public repository.
